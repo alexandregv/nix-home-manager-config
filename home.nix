@@ -37,6 +37,7 @@
     pkgs.mpv
     pkgs.herdr
     pkgs.nwg-displays
+    pkgs.mvs
   ];
 
   home.file = {
