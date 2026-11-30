@@ -70,6 +70,7 @@
 
         modules = [
           ./home.nix
+          nixpkgs-multiverse.homeManagerModules.default
           hister.homeModules.default
           nix-flatpak.homeManagerModules.nix-flatpak
         ];

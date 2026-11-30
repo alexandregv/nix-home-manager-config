@@ -14,6 +14,13 @@
     variant = "altgr-intl";
   };
 
+  # Manage versioned packages through nixpkgs-multiverse and its lockfile
+  multiverse = {
+    enable = true;
+    lock = ./multiverse.lock;
+  };
+
+  # Other non-versioned packages
   home.packages = [
     unstablePkgs.neovim
     pkgs.gnumake
@@ -24,7 +31,6 @@
     pkgs.ncdu
     pkgs.extract_url
     pkgs.k3d
-    pkgs.kubectl
     pkgs.gdb
     pkgs.delta
     pkgs.meteor-git

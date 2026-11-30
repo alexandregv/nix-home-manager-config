@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "pins": {
+    "kubectl": {
+      "rev": "fc02ee70efb805d3b2865908a13ddd4474557ecf",
+      "label": "2025-07-23-fc02ee70efb8",
+      "version": "1.33.2",
+      "date": "2025-07-23",
+      "constraint": "1.33.2"
+    }
+  }
+}
