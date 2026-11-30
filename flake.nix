@@ -15,10 +15,19 @@
     bluebuild.url = "https://flakehub.com/f/blue-build/cli/v0.9.36.tar.gz";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nixpkgs-multiverse.url = "github:fzakaria/nixpkgs-multiverse";
+
+    neovim-src = {
+      url = "github:neovim/neovim/5209695703db4096923c203f235d78aec0cbdec8"; # 0.13 fixed nightly
+      flake = false;
+    };
+    neovim-nightly = {
+      url = "github:nix-community/neovim-nightly-overlay/25fa5a3d00c0274867538e29711f366319847092";
+      inputs.neovim-src.follows = "neovim-src";
+    };
   };
 
   outputs =
-    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, hister, herdr, bluebuild, nix-flatpak, ... }:
+    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, hister, herdr, bluebuild, nix-flatpak, neovim-src, neovim-nightly, ... }:
     let
       system = "x86_64-linux";
 
@@ -44,9 +53,21 @@
         ];
       };
 
+      neovim-unwrapped = neovim-nightly.packages.${system}.default.overrideAttrs (old: {
+        version = "0.13.0-dev-1511+g5209695703";
+        src = neovim-src;
+        preConfigure = (old.preConfigure or "") + ''
+          substituteInPlace cmake.config/versiondef.h.in \
+            --replace-fail "-nightly+5209695" "-dev-1511+g5209695703"
+        '';
+      });
+
       unstablePkgs = import unstable {
         inherit system;
         # config.allowUnfree = true;
+        overlays = [
+          (final: prev: { inherit neovim-unwrapped; })
+        ];
       };
 
       # I don't like the "warning: 'install' is a deprecated alias for 'add'" warning
