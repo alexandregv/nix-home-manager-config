@@ -2,11 +2,11 @@
   description = "Home Manager configuration of Reach";
 
   inputs = {
-    nixpkgs.url  = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url  = "github:nixos/nixpkgs/nixos-26.11";
     unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager-src = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       flake = true;
     };
 
