@@ -11,7 +11,6 @@
     };
 
     hister.url = "github:asciimoo/hister";
-    herdr.url = "github:herdrdev/herdr";
     bluebuild.url = "https://flakehub.com/f/blue-build/cli/v0.9.36.tar.gz";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nixpkgs-multiverse.url = "github:fzakaria/nixpkgs-multiverse";
@@ -27,7 +26,7 @@
   };
 
   outputs =
-    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, hister, herdr, bluebuild, nix-flatpak, neovim-src, neovim-nightly, ... }:
+    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, hister, bluebuild, nix-flatpak, neovim-src, neovim-nightly, ... }:
     let
       system = "x86_64-linux";
 
@@ -37,7 +36,6 @@
         overlays = [
           (final: prev: {
             bluebuild = bluebuild.packages.${prev.stdenvNoCC.hostPlatform.system}.default;
-            herdr = herdr.packages.${prev.stdenvNoCC.hostPlatform.system}.default;
             mvs = nixpkgs-multiverse.packages.${prev.stdenvNoCC.hostPlatform.system}.mvs;
 
             # Fix bash-preexec to make direnv+atuin work (see https://github.com/nix-community/home-manager/issues/5958)
