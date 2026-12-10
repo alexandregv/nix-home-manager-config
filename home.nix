@@ -44,6 +44,7 @@
     pkgs.herdr
     pkgs.nwg-displays
     pkgs.mvs
+    pkgs.xan
   ];
 
   home.file = {
