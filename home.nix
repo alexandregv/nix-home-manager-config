@@ -105,7 +105,10 @@
 
   programs = {
     home-manager.enable = true; # Let Home Manager install and manage itself.
-    bash.enable = true;
+    bash = {
+      enable = true;
+      bashrcExtra = builtins.readFile ./dotfiles/.bashrc;
+    };
     direnv = {
       enable = true;
       enableBashIntegration = true;
