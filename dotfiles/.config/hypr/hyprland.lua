@@ -175,6 +175,49 @@ hl.window_rule({
     rounding    = 0,
 })
 
+-- Auto fullscreen: a lone tiled window on a workspace goes real fullscreen
+-- (covers the bar). Once a second tiled window joins, it is un-fullscreened,
+-- but only if it was fullscreened by this script (manual fullscreens are kept).
+local autoFullscreened = {} -- window address -> true
+
+local function syncAutoFullscreen()
+    for _, ws in ipairs(hl.get_workspaces()) do
+        if not ws.special then
+            local tiled = {}
+            for _, w in ipairs(ws:get_windows()) do
+                if w.mapped and not w.hidden and not w.floating then
+                    table.insert(tiled, w)
+                end
+            end
+
+            if #tiled == 1 then
+                local w = tiled[1]
+                if (w.fullscreen or 0) == 0 then
+                    hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "set", window = "address:" .. w.address }))
+                    autoFullscreened[w.address] = true
+                end
+            elseif #tiled > 1 then
+                for _, w in ipairs(tiled) do
+                    if autoFullscreened[w.address] and (w.fullscreen or 0) ~= 0 then
+                        hl.dispatch(hl.dsp.window.fullscreen({ mode = "fullscreen", action = "unset", window = "address:" .. w.address }))
+                    end
+                    autoFullscreened[w.address] = nil
+                end
+            end
+        end
+    end
+end
+
+-- Defer slightly so closing/moving windows are fully settled before counting.
+local function scheduleSync()
+    hl.timer(syncAutoFullscreen, { timeout = 50, type = "oneshot" })
+end
+
+for _, ev in ipairs({ "window.open", "window.destroy", "window.move_to_workspace", "window.update_state" }) do
+    hl.on(ev, scheduleSync)
+end
+hl.on("window.destroy", function(w) if w then autoFullscreened[w.address] = nil end end)
+
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({
     dwindle = {
