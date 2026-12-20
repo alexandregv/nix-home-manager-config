@@ -22,16 +22,16 @@
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
-          "hister",
+          "nogon",
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1782949081,
-        "narHash": "sha256-vp6Y/Grm98ESt6ceOkWiHWyZRDV3J1RID4w+6NWK9yA=",
+        "lastModified": 1796169493,
+        "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
         "owner": "hercules-ci",
         "repo": "flake-parts",
-        "rev": "17c9d6cdfc60c64f4ee8d306f9bc0b4ccb51481e",
+        "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
         "type": "github"
       },
       "original": {
@@ -54,28 +54,9 @@
         "url": "https://flakehub.com/f/DeterminateSystems/flake-schemas/%2A.tar.gz"
       }
     },
-    "hister": {
-      "inputs": {
-        "flake-parts": "flake-parts",
-        "nixpkgs": "nixpkgs_2"
-      },
-      "locked": {
-        "lastModified": 1785960242,
-        "narHash": "sha256-EMsidlpJ6w5Xux8YiOKiSgqqnsVEGAHs/jPNWZOtbIU=",
-        "owner": "asciimoo",
-        "repo": "hister",
-        "rev": "efc79b0267cf160cb479506d8e9341d40ad06d46",
-        "type": "github"
-      },
-      "original": {
-        "owner": "asciimoo",
-        "repo": "hister",
-        "type": "github"
-      }
-    },
     "home-manager-src": {
       "inputs": {
-        "nixpkgs": "nixpkgs_3"
+        "nixpkgs": "nixpkgs_2"
       },
       "locked": {
         "lastModified": 1796067365,
@@ -155,22 +136,6 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1785747939,
-        "narHash": "sha256-D740uKsMbgsfK2oaDenJLLPIZfq7W0/g4KN/Fls8eKs=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "104240a772428cc2e20d8fd86c9ddbb886bbaff2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
         "lastModified": 1796009367,
         "narHash": "sha256-KSf0+2W9FUhvjOq/LvCBqN4oWfF0Lf0uhUtDLR/xHWc=",
         "rev": "8ffbc60b79e394393670d18a3c9a6b3d72aac6eb",
@@ -182,7 +147,7 @@
         "url": "https://channels.nixos.org/nixpkgs-26.11/nixexprs.tar.zst"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_3": {
       "locked": {
         "lastModified": 1796121032,
         "narHash": "sha256-ktTR7WJl5cgkvMsqlU7QSa49E9jg8R6MwjbjVrbWNc4=",
@@ -198,15 +163,50 @@
         "type": "github"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1796739320,
+        "narHash": "sha256-rBwpUr767wnbGsb/7X+EfDzkbY//HPduw1gSK2M5jGI=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "9215894a320ddc5c43b6bae70a5aee66b7fe061a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nogon": {
+      "inputs": {
+        "flake-parts": "flake-parts",
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1797598234,
+        "narHash": "sha256-jal2AWtqt5H4mvxS3Ti520b+YPKmbQY2pO/HzeGw85A=",
+        "owner": "asciimoo",
+        "repo": "nogon",
+        "rev": "7f02b83065336a44d02ac00b5c42debff5eba163",
+        "type": "github"
+      },
+      "original": {
+        "owner": "asciimoo",
+        "repo": "nogon",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "bluebuild": "bluebuild",
-        "hister": "hister",
         "home-manager-src": "home-manager-src",
         "nix-flatpak": "nix-flatpak",
-        "nixpkgs": "nixpkgs_4",
+        "nixpkgs": "nixpkgs_3",
         "nixpkgs-multiverse": "nixpkgs-multiverse",
         "nixpkgs-neovim": "nixpkgs-neovim",
+        "nogon": "nogon",
         "unstable": "unstable"
       }
     },

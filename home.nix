@@ -60,7 +60,7 @@
     "tmux/tokyonight_storm.tmux".source = dotfiles/.config/tmux/tokyonight_storm.tmux;
     "ghostty/config".source = dotfiles/.config/ghostty/config;
     "ghostty/themes/tokyonight-storm".source = dotfiles/.config/ghostty/themes/tokyonight-storm;
-    "hister/config.yaml".source = dotfiles/.config/hister/config.yaml;
+    "nogon/config.yaml".source = dotfiles/.config/nogon/config.yaml;
     "gdb/gdbearlyinit".source = dotfiles/.config/gdb/gdbearlyinit;
     "gdb/gdbinit".source = dotfiles/.config/gdb/gdbinit;
     "k3d/basic-cluster.yaml".source = dotfiles/.config/k3d/basic-cluster.yaml;
@@ -94,7 +94,7 @@
   ];
 
   imports = [
-    ./modules/services/hister.nix
+    ./modules/services/nogon.nix
     ./modules/services/flatpak.nix
 
     ./modules/programs/atuin.nix

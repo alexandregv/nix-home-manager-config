@@ -1,5 +1,5 @@
 app:
-    directory: /var/home/reach/.local/share/hister
+    directory: /var/home/reach/.local/share/nogon
     search_url: https://google.com/search?udm=14&q={query}
     access_token: ""
     user_handling: false

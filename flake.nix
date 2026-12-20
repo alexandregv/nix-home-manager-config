@@ -10,7 +10,7 @@
       flake = true;
     };
 
-    hister.url = "github:asciimoo/hister";
+    nogon.url = "github:asciimoo/nogon";
     bluebuild.url = "https://flakehub.com/f/blue-build/cli/v0.9.36.tar.gz";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nixpkgs-multiverse.url = "github:fzakaria/nixpkgs-multiverse";
@@ -20,7 +20,7 @@
   };
 
   outputs =
-    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, hister, bluebuild, nix-flatpak, nixpkgs-neovim, ... }:
+    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, nogon, bluebuild, nix-flatpak, nixpkgs-neovim, ... }:
     let
       system = "x86_64-linux";
 
@@ -77,7 +77,7 @@
         modules = [
           ./home.nix
           nixpkgs-multiverse.homeManagerModules.default
-          hister.homeModules.default
+          nogon.homeModules.default
           nix-flatpak.homeManagerModules.nix-flatpak
         ];
       };
