@@ -14,17 +14,12 @@
     bluebuild.url = "https://flakehub.com/f/blue-build/cli/v0.9.36.tar.gz";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nixpkgs-multiverse.url = "github:fzakaria/nixpkgs-multiverse";
-
-    # neovim 0.13.0 via NixOS/nixpkgs#599971; drop once it reaches unstable
-    nixpkgs-neovim.url = "github:MishowHD/nixpkgs/653484a3d796a821f8462a3a1d415ac89183c52c";
   };
 
   outputs =
-    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, nogon, bluebuild, nix-flatpak, nixpkgs-neovim, ... }:
+    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, nogon, bluebuild, nix-flatpak, ... }:
     let
       system = "x86_64-linux";
-
-      neovimPkgs = import nixpkgs-neovim { inherit system; };
 
       pkgs = import nixpkgs {
         inherit system;
@@ -50,9 +45,6 @@
       unstablePkgs = import unstable {
         inherit system;
         # config.allowUnfree = true;
-        overlays = [
-          (final: prev: { neovim = neovimPkgs.neovim; })
-        ];
       };
 
       # I don't like the "warning: 'install' is a deprecated alias for 'add'" warning

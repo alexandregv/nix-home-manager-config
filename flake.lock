@@ -118,22 +118,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-neovim": {
-      "locked": {
-        "lastModified": 1796846149,
-        "narHash": "sha256-C6gwGMpw+p8eLjOr9fv9gkGtrZ/qn7yX9vqOeMxn/MM=",
-        "owner": "MishowHD",
-        "repo": "nixpkgs",
-        "rev": "653484a3d796a821f8462a3a1d415ac89183c52c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "MishowHD",
-        "repo": "nixpkgs",
-        "rev": "653484a3d796a821f8462a3a1d415ac89183c52c",
-        "type": "github"
-      }
-    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1796009367,
@@ -205,7 +189,6 @@
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-multiverse": "nixpkgs-multiverse",
-        "nixpkgs-neovim": "nixpkgs-neovim",
         "nogon": "nogon",
         "unstable": "unstable"
       }

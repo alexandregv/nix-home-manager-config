@@ -22,7 +22,7 @@
 
   # Other non-versioned packages
   home.packages = [
-    unstablePkgs.neovim # 0.13.0 via nixpkgs PR #599971 (see flake.nix)
+    unstablePkgs.neovim
     pkgs.gnumake
     pkgs.bluebuild
     pkgs.dive
