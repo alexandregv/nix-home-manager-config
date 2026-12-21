@@ -98,6 +98,7 @@
     ./modules/services/flatpak.nix
 
     ./modules/programs/atuin.nix
+    ./modules/programs/fzf-git.nix
     ./modules/programs/overrides/tmux.nix
     ./modules/programs/tmux.nix
     ./modules/programs/ssh.nix
