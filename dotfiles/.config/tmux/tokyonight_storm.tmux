@@ -10,6 +10,34 @@ set -g message-command-style "fg=#7aa2f7,bg=#3b4261"
 set -g pane-border-style "fg=#3b4261"
 set -g pane-active-border-style "fg=#7aa2f7"
 
+# tmux 3.8 theme palette (themewhite, themeblue, ... used by built-in UIs such as choose-tree)
+set -s theme dark
+set -s dark-theme-black "#1d202f"
+set -s dark-theme-white "#737aa2"
+set -s dark-theme-light-grey "#565f89"
+set -s dark-theme-dark-grey "#292e42"
+set -s dark-theme-green "#9ece6a"
+set -s dark-theme-yellow "#e0af68"
+set -s dark-theme-red "#f7768e"
+set -s dark-theme-blue "#7aa2f7"
+set -s dark-theme-cyan "#7dcfff"
+set -s dark-theme-magenta "#bb9af7"
+
+# tmux 3.8 themed UI elements (default to grey otherwise)
+set -g tree-mode-border-style "fg=#3b4261,bg=#1f2335"
+set -g tree-mode-preview-style "fg=#{?#{||:#{&&:#{pane_format},#{pane_active}},#{&&:#{window_format},#{window_active}}},#7aa2f7,#737aa2}"
+set -g menu-style "fg=#c0caf5,bg=#1f2335"
+set -g menu-selected-style "fg=#1d202f,bg=#7aa2f7"
+set -g menu-border-style "fg=#3b4261,bg=#1f2335"
+set -g popup-style "fg=#c0caf5,bg=#24283b"
+set -g popup-border-style "fg=#3b4261,bg=#24283b"
+set -g display-panes-border-style "fg=#3b4261,bg=#1f2335"
+set -g display-panes-colour "#737aa2"
+set -g display-panes-active-colour "#7aa2f7"
+setw -g fill-character "#{?is_inside,#[bg=#1f2335] ,#[fg=#3b4261]#[acs]~}"
+setw -g pane-scrollbars-style "fg=#3b4261,bg=#1f2335,width=1,pad=0"
+setw -g clock-mode-colour "#7aa2f7"
+
 set -g status "on"
 set -g status-justify "left"
 
@@ -21,15 +49,23 @@ set -g status-right-length "100"
 set -g status-left-style NONE
 set -g status-right-style NONE
 
-set -g status-left "#[fg=#1d202f,bg=#7aa2f7,bold] #S #[fg=#7aa2f7,bg=#1f2335,nobold,nounderscore,noitalics]"
-set -g status-right "#[fg=#1f2335,bg=#1f2335,nobold,nounderscore,noitalics]#[fg=#7aa2f7,bg=#1f2335] #{prefix_highlight} #[fg=#3b4261,bg=#1f2335,nobold,nounderscore,noitalics]#[fg=#7aa2f7,bg=#3b4261] #(cat /sys/class/power_supply/BAT1/capacity)% #(cat /sys/class/power_supply/BAT1/status | sed s/Discharging/🔋/g | sed s/Charging/🔌/g) #[fg=#7aa2f7,bg=#3b4261,nobold,nounderscore,noitalics]#[fg=#7aa2f7,bg=#3b4261] %H:%M  %d/%m/%Y #[fg=#7aa2f7,bg=#3b4261,nobold,nounderscore,noitalics]"
-
-setw -g window-status-activity-style "underscore,fg=#a9b1d6,bg=#1f2335"
-setw -g window-status-separator ""
-setw -g window-status-style "NONE,fg=#a9b1d6,bg=#1f2335"
-setw -g window-status-format "#[fg=#1f2335,bg=#1f2335,nobold,nounderscore,noitalics]#[default] #I  #W #F #[fg=#1f2335,bg=#1f2335,nobold,nounderscore,noitalics]"
-setw -g window-status-current-format "#[fg=#1f2335,bg=#3b4261,nobold,nounderscore,noitalics]#[fg=#7aa2f7,bg=#3b4261,bold] #I  #W #F #[fg=#3b4261,bg=#1f2335,nobold,nounderscore,noitalics]"
+# herdr-like tab bar: padded tab blocks followed by a clickable "+"
+setw -g window-status-separator " "
+setw -g window-status-style "fg=#737aa2,bg=#292e42"
+setw -g window-status-current-style "fg=#1d202f,bg=#7aa2f7"
+setw -g window-status-activity-style "fg=#c0caf5,bg=#292e42"
+setw -g window-status-bell-style "fg=#1d202f,bg=#e0af68"
+setw -g window-status-format "  #W  "
+setw -g window-status-current-format "  #W  "
+set -g status-format[0] "#[align=left range=left #{E:status-left-style}]#[push-default]#{T;=/#{status-left-length}:status-left}#[pop-default]#[norange default]#[list=on align=#{status-justify}]#{W:#[range=window|#{window_index} #{E:window-status-style}#{?window_activity_flag, #{E:window-status-activity-style},}#{?window_bell_flag, #{E:window-status-bell-style},}]#[push-default]#{T:window-status-format}#[pop-default]#[norange default]#{?loop_last_flag,,#{window-status-separator}},#[range=window|#{window_index} #{E:window-status-current-style}]#[push-default]#{T:window-status-current-format}#[pop-default]#[norange default]#{?loop_last_flag,,#{window-status-separator}}}#[nolist default]#[fg=#737aa2,range=user|new]   +   #[norange default]#[nolist align=right range=right #{E:status-right-style}]#[push-default]#{T;=/#{status-right-length}:status-right}#[pop-default]#[norange default]"
+set -g status-left " "
+set -g status-right "#{?client_prefix,#[fg=#1d202f bg=#e0af68]  PREFIX  #[default] ,}#[fg=#737aa2 bg=#292e42]  #(cat /sys/class/power_supply/BAT1/capacity)% #(cat /sys/class/power_supply/BAT1/status | sed s/Discharging/🔋/g | sed s/Charging/🔌/g)  #[default] #[fg=#737aa2 bg=#292e42]  %d/%m/%Y  #[default] #[fg=#1d202f bg=#7aa2f7]  %H:%M  #[default] "
+# Click "+" to open a new window, click a tab to select it
+bind -T root MouseDown1Status if -F "#{==:#{mouse_status_range},new}" "new-window -c '#{pane_current_path}'" "select-window -t ="
 
 # tmux-plugins/tmux-prefix-highlight support
 set -g @prefix_highlight_output_prefix "#[fg=#e0af68]#[bg=#1f2335]#[fg=#1f2335]#[bg=#e0af68]"
 set -g @prefix_highlight_output_suffix ""
+
+# Tree mode (prefix+w / prefix+s) list text: no dedicated option, so tint the pane while in tree mode
+set-hook -g pane-mode-changed 'if -F "#{==:#{pane_mode},tree-mode}" "set -p window-active-style fg=#737aa2" "set -pu window-active-style"'
