@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "shell": "/bin/bash",
+  "lsp": true,
+  "permission": {
+    "read": { "~/.go/pkg/mod/**": "allow" },
+    "external_directory": { "~/.go/pkg/mod/**": "allow" }
+  },
+  "instructions": [
+    "/var/home/reach/.config/opencode/custom/gopls/instructions.md"
+  ],
+  "mcp": {
+    "servers": {
+      "gopls": {
+        "type": "local",
+        "command": [
+          "/var/home/reach/.config/opencode/custom/gopls/mcp.sh"
+        ]
+      }
+    }
+  }
+}

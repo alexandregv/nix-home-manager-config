@@ -45,6 +45,7 @@
     pkgs.nwg-displays
     pkgs.mvs
     pkgs.xan
+    pkgs.opencode
   ];
 
   home.file = {
@@ -69,6 +70,10 @@
     "hypr/hyprland.lua".source = dotfiles/.config/hypr/hyprland.lua;
     "hypr/monitors.lua".source = dotfiles/.config/hypr/monitors.lua;
     "hypr/workspaces.lua".source = dotfiles/.config/hypr/workspaces.lua;
+    "opencode/opencode.json".source = dotfiles/.config/opencode/opencode.json;
+    "opencode/cli.json".source = dotfiles/.config/opencode/cli.json;
+    "opencode/custom/gopls/mcp.sh".source = dotfiles/.config/opencode/custom/gopls/mcp.sh;
+    "opencode/custom/gopls/instructions.md".source = dotfiles/.config/opencode/custom/gopls/instructions.md;
   };
 
   # Home Manager can also manage your environment variables through
