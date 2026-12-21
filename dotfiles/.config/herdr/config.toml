@@ -144,6 +144,14 @@ toggle_sidebar = "ctrl+alt+c"
 # width = "80%"
 # height = "80%"
 
+# --- [ plugin: herdr-fingers
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "nathan-poncet.herdr-fingers.start"
+description = "copy with hints"
+# --- ] herdr-fingers
+
 # Legacy indexed shortcut config is still parsed for compatibility.
 # Prefer switch_tab, switch_workspace, and focus_agent for new configs.
 # [keys.indexed]
