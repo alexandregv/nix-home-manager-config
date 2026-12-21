@@ -5,6 +5,7 @@
 
     plugins = [
       pkgs.tmuxPlugins.resurrect
+      pkgs.tmuxPlugins.continuum
       pkgs.tmuxPlugins.fingers
     ];
 
