@@ -5,8 +5,7 @@
 
     plugins = [
       pkgs.tmuxPlugins.resurrect
-      pkgs.tmuxPlugins.open
-      pkgs.tmuxPlugins.urlview
+      pkgs.tmuxPlugins.fingers
     ];
 
     extraConfig = builtins.readFile ../../dotfiles/.config/tmux/tmux.conf;
