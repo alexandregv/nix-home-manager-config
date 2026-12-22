@@ -58,7 +58,7 @@ setw -g window-status-bell-style "fg=#1d202f,bg=#e0af68"
 setw -g window-status-format "  #W  "
 setw -g window-status-current-format "  #W  "
 set -g status-format[0] "#[align=left range=left #{E:status-left-style}]#[push-default]#{T;=/#{status-left-length}:status-left}#[pop-default]#[norange default]#[list=on align=#{status-justify}]#{W:#[range=window|#{window_index} #{E:window-status-style}#{?window_activity_flag, #{E:window-status-activity-style},}#{?window_bell_flag, #{E:window-status-bell-style},}]#[push-default]#{T:window-status-format}#[pop-default]#[norange default]#{?loop_last_flag,,#{window-status-separator}},#[range=window|#{window_index} #{E:window-status-current-style}]#[push-default]#{T:window-status-current-format}#[pop-default]#[norange default]#{?loop_last_flag,,#{window-status-separator}}}#[nolist default]#[fg=#737aa2,range=user|new]   +   #[norange default]#[nolist align=right range=right #{E:status-right-style}]#[push-default]#{T;=/#{status-right-length}:status-right}#[pop-default]#[norange default]"
-set -g status-left " "
+set -g status-left "#[fg=#1d202f,bg=#bb9af7,bold]  #S  #[default] "
 set -g status-right "#{?client_prefix,#[fg=#1d202f bg=#e0af68]  PREFIX  #[default] ,}#[fg=#737aa2 bg=#292e42]  #(cat /sys/class/power_supply/BAT1/capacity)% #(cat /sys/class/power_supply/BAT1/status | sed s/Discharging/🔋/g | sed s/Charging/🔌/g)  #[default] #[fg=#737aa2 bg=#292e42]  %d/%m/%Y  #[default] #[fg=#1d202f bg=#7aa2f7]  %H:%M  #[default] "
 # Click "+" to open a new window, click a tab to select it
 bind -T root MouseDown1Status if -F "#{==:#{mouse_status_range},new}" "new-window -c '#{pane_current_path}'" "select-window -t ="
