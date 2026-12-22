@@ -4,8 +4,9 @@
 
 set -g mode-style "fg=#7aa2f7,bg=#3b4261"
 
-set -g message-style "fg=#7aa2f7,bg=#3b4261"
-set -g message-command-style "fg=#7aa2f7,bg=#3b4261"
+# tmux 3.8 draws messages over the status line: fill clears it (except for pane/mode prompts, like the default)
+set -g message-style "fg=#7aa2f7,bg=#3b4261,#{?#{m/r:(^|#,)IS(PANE|MODE)($|#,),#{prompt_flags}},,fill=#3b4261}"
+set -g message-command-style "fg=#7aa2f7,bg=#3b4261,#{?#{m/r:(^|#,)IS(PANE|MODE)($|#,),#{prompt_flags}},,fill=#3b4261}"
 
 set -g pane-border-style "fg=#3b4261"
 set -g pane-active-border-style "fg=#7aa2f7"
