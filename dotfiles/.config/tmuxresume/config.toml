@@ -1,0 +1,5 @@
+# https://github.com/Dev-Bilaspure/tmuxresume#configuration
+
+[restore]
+on_start = true
+scrollback = 5000
