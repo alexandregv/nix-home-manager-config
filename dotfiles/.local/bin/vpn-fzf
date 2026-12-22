@@ -2,7 +2,7 @@
 
 selected=$(nmcli -t -f NAME,TYPE con show | \
   awk -F: '$2 == "vpn" || $2 == "wireguard"' | \
-  while IFS=: read -r name type; do
+  while IFS=: read -r name _; do
     if nmcli -t -f NAME con show --active | grep -Fxq "$name"; then
       status="🟢"
     else
@@ -11,7 +11,7 @@ selected=$(nmcli -t -f NAME,TYPE con show | \
     echo "$status $name"
   done | fzf --height 40% --tmux center,60%,40% --prompt "vpn: " --border)
 
-[[ -z "$selected" ]] && return
+[[ -z "$selected" ]] && exit 0
 
 conn_name="${selected#* }"
 

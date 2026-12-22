@@ -190,6 +190,7 @@
         "nixpkgs": "nixpkgs_3",
         "nixpkgs-multiverse": "nixpkgs-multiverse",
         "nogon": "nogon",
+        "tmux-vpn-status": "tmux-vpn-status",
         "unstable": "unstable"
       }
     },
@@ -211,6 +212,26 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "tmux-vpn-status": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797911312,
+        "narHash": "sha256-vddNpKQF9eqU4r8vj/ZdnhJkKHZ5Rz2D/wHITN3zXQg=",
+        "owner": "alexandregv",
+        "repo": "tmux-vpn-status",
+        "rev": "536e923908bf9bbc9e89dc7b48632ba9f184426b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alexandregv",
+        "repo": "tmux-vpn-status",
         "type": "github"
       }
     },
