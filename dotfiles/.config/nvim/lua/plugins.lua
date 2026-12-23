@@ -75,6 +75,7 @@ vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
 })
 
 require("lualine").setup({
+	options = { theme = "auto", section_separators = "", component_separators = "" },
 	sections = {
 		lualine_c = { "filename", macro_recording, "%S" },
 		lualine_x = { "aerial", "lsp_status", "encoding", "fileformat", "filetype" },
