@@ -10,7 +10,7 @@ My goals were:
 
 - Fully-featured LSP setup.
 - Keep a low startuptime even though pack has no lazy loading (yet?).
-- Try to reduce the numbers of plugins (~25)
+- Try to reduce the numbers of plugins (19~22)
 - Choose my own keymaps for everything (which actually led to not so many).
 
 To accomplish that, I:
@@ -44,7 +44,7 @@ To re-enable mason, set `use_mason = true` in `init.lua`. Fill `lsp_servers` as 
 I'm mitigated. Multi-files may be better organized, but sometimes creates dependency problems. It may be great for readabilty, but also forces to jump between files (e.g from plugins.lsp to lsp.lua).  
 Single-file is just simple, it just works, and is easier to share, maybe to navigate.
 
-As a compromise, I created a [`flatten.lua`](.flatten.lua) script which parses `init.lua` and inlines the `require(<module>)` by their content.  
+As a compromise, I created a [`flatten.lua`](./flatten.lua) script which parses `init.lua` and inlines the `require(<module>)` by their content.  
 It is designed to be ran with Neovim's embedded Lua: `nvim --headless -l flatten.lua > init_flattened.lua`.
 
 ![Screenshot with folds](./screen-folds.jpg)
