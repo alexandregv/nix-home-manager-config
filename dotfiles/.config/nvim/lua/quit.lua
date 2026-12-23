@@ -1,4 +1,4 @@
--- Auto close terminals and netrw when no real file windows remain
+-- Auto close terminals, netrw and aerial when no real file windows remain
 local function is_floating(win)
   return vim.api.nvim_win_get_config(win).relative ~= ""
 end
@@ -18,7 +18,7 @@ vim.api.nvim_create_autocmd("WinEnter", {
         local buf = vim.api.nvim_win_get_buf(win)
         local ft  = vim.bo[buf].filetype
         local bt  = vim.bo[buf].buftype
-        local is_real = ft ~= "netrw" and bt ~= "terminal" and ft ~= "qf"
+        local is_real = ft ~= "netrw" and bt ~= "terminal" and ft ~= "qf" and ft ~= "aerial"
         if is_real then
           only_netrw_or_term = false
           break
@@ -42,7 +42,8 @@ vim.api.nvim_create_autocmd("WinEnter", {
 
       -- Close quickfix/loclist windows
       for _, win in ipairs(wins) do
-        if not is_floating(win) then
+        -- Some windows may have been closed since wins was listed
+        if vim.api.nvim_win_is_valid(win) and not is_floating(win) then
           local buf = vim.api.nvim_win_get_buf(win)
           if vim.bo[buf].filetype == "qf" then
             vim.cmd("q")
@@ -54,7 +55,7 @@ vim.api.nvim_create_autocmd("WinEnter", {
       local real_wins = vim.tbl_filter(function(w)
         if is_floating(w) then return false end
         local buf = vim.api.nvim_win_get_buf(w)
-        return vim.bo[buf].filetype ~= "qf"
+        return vim.bo[buf].filetype ~= "qf" and vim.bo[buf].filetype ~= "aerial"
       end, vim.api.nvim_list_wins())
 
       if #real_wins == 1 and has_netrw then
