@@ -48,6 +48,7 @@ end
 require("better_escape").setup()
 require("guess-indent").setup({})
 require("gopher").setup({})
+require("fzf-lua").register_ui_select()
 
 require("aerial").setup({
 	backends = { "lsp", "markdown", "asciidoc", "man" },
