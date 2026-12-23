@@ -41,6 +41,7 @@ local function lsp_definition() vim.lsp.buf.definition() end
 local function lsp_declaration() vim.lsp.buf.declaration() end
 local function lsp_references() vim.lsp.buf.references() end
 local function lsp_implem() vim.lsp.buf.implementation() end
+local function lsp_type_def() vim.lsp.buf.type_definition() end
 local function lsp_rename() vim.lsp.buf.rename() end
 local function lsp_code_action() vim.lsp.buf.code_action() end
 local function lsp_codelens_run() vim.lsp.codelens.run() end
@@ -56,6 +57,7 @@ keymap("n", "gl", diag_float,      { noremap = true, silent = true, desc = "Show
 keymap("n", "<leader>ld", lsp_definition,   { desc = "Go to definition" })
 keymap("n", "<leader>lr", lsp_references,   { desc = "Go to references" })
 keymap("n", "<leader>li", lsp_implem,       { desc = "Go to implementation" })
+keymap("n", "<leader>lt", lsp_type_def,     { desc = "Go to type definition" })
 keymap("n", "<leader>lD", lsp_declaration,  { desc = "Go to declaration" })
 keymap("n", "<leader>ls", diag_float,       { desc = "Show line diagnostics" })
 keymap("n", "<leader>ln", lsp_rename,       { desc = "Rename symbol" })
