@@ -17,7 +17,6 @@ vim.pack.add({
 
 	-- UI
 	"https://github.com/nvim-lualine/lualine.nvim",             -- Status line
-	"https://github.com/yavorski/lualine-macro-recording.nvim", -- Macro recording section for Lualine
 	"https://github.com/lukas-reineke/indent-blankline.nvim",   -- Identation guides
 	"https://github.com/pakosaan/nvim-colorizer.lua",           -- Hex color codes preview (fork, waiting for fix to be merged)
 	"https://github.com/folke/todo-comments.nvim",              -- Highlight and find TODO comments
@@ -67,9 +66,21 @@ require("todo-comments").setup()
 require("ibl").setup()
 require("which-key").setup()
 require("gitsigns").setup()
+
+-- Macro recording section for Lualine
+local function macro_recording()
+	local reg = vim.fn.reg_recording()
+	return reg ~= "" and "Recording @" .. reg or ""
+end
+vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+	callback = vim.schedule_wrap(function()
+		require("lualine").refresh({ place = { "statusline" } })
+	end),
+})
+
 require("lualine").setup({
 	sections = {
-		lualine_c = { "filename", "macro_recording", "%S" },
+		lualine_c = { "filename", macro_recording, "%S" },
 		lualine_x = { "aerial", "lsp_status", "encoding", "fileformat", "filetype" },
 	},
 })

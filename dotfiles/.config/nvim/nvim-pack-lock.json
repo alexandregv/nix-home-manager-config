@@ -33,10 +33,6 @@
       "rev": "005b560",
       "src": "https://github.com/lukas-reineke/indent-blankline.nvim"
     },
-    "lualine-macro-recording.nvim": {
-      "rev": "e2dcf63",
-      "src": "https://github.com/yavorski/lualine-macro-recording.nvim"
-    },
     "lualine.nvim": {
       "rev": "b8c2315",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
