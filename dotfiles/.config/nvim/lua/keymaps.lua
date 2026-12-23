@@ -49,6 +49,12 @@ local function lsp_format() vim.lsp.buf.format({ async = true }) end
 local function lsp_inlay_hint() vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled()) end
 local function diag_float() vim.diagnostic.open_float() end
 
+-- Remove default gr* keymaps, otherwise gr waits for timeoutlen
+for _, lhs in ipairs({ "gra", "gri", "grn", "grr", "grt", "grx" }) do
+  pcall(vim.keymap.del, "n", lhs)
+end
+pcall(vim.keymap.del, "x", "gra")
+
 keymap("n", "gd", lsp_definition,  { noremap = true, silent = true, desc = "Go to definition (LSP)" })
 keymap("n", "gD", lsp_declaration, { noremap = true, silent = true, desc = "Go to declaration (LSP)" })
 keymap("n", "gr", lsp_references,  { noremap = true, silent = true, desc = "Go to references (LSP)" })
