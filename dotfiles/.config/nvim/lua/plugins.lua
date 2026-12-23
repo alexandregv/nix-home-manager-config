@@ -1,7 +1,3 @@
-if not vim.pack then -- pack needs nvim 0.12+
-	return
-end
-
 vim.pack.add({
 	"https://github.com/folke/tokyonight.nvim", -- Colorscheme
 

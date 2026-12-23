@@ -26,10 +26,6 @@ keymap("n", "<leader>f", function()
 end, { desc = "Toggle netrw" })
 
 -- Plugins keymaps --
-if not vim.pack then -- pack needs nvim 0.12+, skip following keymaps if plugins couldn't be installed
-	return
-end
-
 vim.keymap.set("n", "<leader>F", "<cmd>FzfLua files<CR>", { desc = "Browse files with FzfLua" })
 
 -- LSP

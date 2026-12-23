@@ -1,7 +1,3 @@
-if not vim.pack then -- pack needs nvim 0.12+, LSP can't be configured without pack/plugins
-	return
-end
-
 local lsp_servers = {
 	"lua_ls",
 	"stylua",
