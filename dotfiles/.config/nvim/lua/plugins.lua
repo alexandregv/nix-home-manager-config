@@ -1,9 +1,6 @@
 vim.pack.add({
 	"https://github.com/folke/tokyonight.nvim", -- Colorscheme
 
-	-- Libs
-	"https://github.com/nvim-lua/plenary.nvim", -- Utils lib
-
 	-- LSP
 	"https://github.com/neovim/nvim-lspconfig",	-- Pre-made LSP configs
 

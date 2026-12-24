@@ -70,10 +70,6 @@
       "rev": "5f032a85be210cd1c6ac98861eb3b187ff3bd5eb",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
-    "plenary.nvim": {
-      "rev": "b9fd522",
-      "src": "https://github.com/nvim-lua/plenary.nvim"
-    },
     "todo-comments.nvim": {
       "rev": "304a8d2",
       "src": "https://github.com/folke/todo-comments.nvim"
