@@ -5,24 +5,16 @@ keymap("x", "sy", '"+y',                        { silent = true, desc = "Yank to
 keymap("t", "<Esc>", [[<C-\><C-n>]],            { silent = true, desc = "Leave terminal" }) -- Leave terminal with Esc
 keymap("n", "<leader>h", "<cmd>nohlsearch<CR>", { silent = true, desc = ":noh" }) -- Turn down current search result highlighting
 
--- netrw (jump to existing netrw, open it if needed, jump back to file buffer)
+-- Toggle netrw sidebar
 keymap("n", "<leader>f", function()
-  -- If currently in netrw, go back to file buffer
-  if vim.bo.filetype == "netrw" then
-    vim.cmd("wincmd p")
-    return
-  end
-  -- Look for an existing netrw window
-  for _, win in ipairs(vim.api.nvim_list_wins()) do
-    local buf = vim.api.nvim_win_get_buf(win)
-    if vim.bo[buf].filetype == "netrw" then
-      vim.api.nvim_set_current_win(win)
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    if vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "netrw" then
+      if win == vim.api.nvim_get_current_win() then vim.cmd("wincmd p") end
+      pcall(vim.api.nvim_win_close, win, false)
       return
     end
   end
-  -- Otherwise, open netrw
   vim.cmd("Lexplore %:p:h")
-  vim.cmd("wincmd p") -- return focus to file buffer
 end, { desc = "Toggle netrw" })
 
 -- Plugins keymaps --
