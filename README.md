@@ -12,5 +12,5 @@ Use `make build` to build the full flat files.
 
 ### Neovim
 
-The nvim config lives in [`./dotfiles/.config/nvim`](./dotfiles/.config/nvim/) and has its own README, including how to use it without Nix. With Nix, plugins are listed in [`nvim.nix`](./modules/programs/nvim.nix).  
-To try Lua edits without `make switch`: `XDG_CONFIG_HOME=~/.config/home-manager/dotfiles/.config nvim`
+The nvim config lives in [`./dotfiles/.config/nvim`](./dotfiles/.config/nvim/) and has its own README, including how to use it without Nix.  
+Unlike the other dotfiles, `~/.config/nvim` is a live symlink to this repo: edits apply without `make switch`. Plugins are managed by `vim.pack`, not Nix.

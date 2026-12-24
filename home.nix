@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, unstablePkgs, ... }:
 
 {
   home.username = "reach";
@@ -22,6 +22,7 @@
 
   # Other non-versioned packages
   home.packages = [
+    unstablePkgs.neovim
     pkgs.gnumake
     pkgs.bluebuild
     pkgs.dive
@@ -44,6 +45,7 @@
     pkgs.nwg-displays
     pkgs.mvs
     pkgs.xan
+    pkgs.tree-sitter
   ];
 
   home.file = {
@@ -68,6 +70,8 @@
     "hypr/hyprland.lua".source = dotfiles/.config/hypr/hyprland.lua;
     "hypr/monitors.lua".source = dotfiles/.config/hypr/monitors.lua;
     "hypr/workspaces.lua".source = dotfiles/.config/hypr/workspaces.lua;
+    # Live symlink, so vim.pack can write its lockfile
+    "nvim".source = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/nvim";
   };
 
   # Home Manager can also manage your environment variables through
@@ -98,7 +102,6 @@
 
     ./modules/programs/atuin.nix
     ./modules/programs/fzf-git.nix
-    ./modules/programs/nvim.nix
     ./modules/programs/overrides/tmux.nix
     ./modules/programs/tmux.nix
     ./modules/programs/ssh.nix

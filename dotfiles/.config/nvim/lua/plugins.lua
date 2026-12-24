@@ -1,38 +1,35 @@
--- With Nix, plugins are listed in modules/programs/nvim.nix instead. Keep both lists in sync.
-if use_pack then
-	vim.pack.add({
-		"https://github.com/folke/tokyonight.nvim", -- Colorscheme
+vim.pack.add({
+	"https://github.com/folke/tokyonight.nvim", -- Colorscheme
 
-		-- Libs
-		"https://github.com/nvim-lua/plenary.nvim", -- Utils lib
+	-- Libs
+	"https://github.com/nvim-lua/plenary.nvim", -- Utils lib
 
-		-- LSP
-		"https://github.com/neovim/nvim-lspconfig",	-- Pre-made LSP configs
+	-- LSP
+	"https://github.com/neovim/nvim-lspconfig",	-- Pre-made LSP configs
 
-		-- Formatting & completion
-		{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },    -- Parsing and syntax lib
-		{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range('1.*') }, -- Completion
+	-- Formatting & completion
+	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },    -- Parsing and syntax lib
+	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range('1.*') }, -- Completion
 
-		-- UI
-		"https://github.com/nvim-lualine/lualine.nvim",             -- Status line
-		"https://github.com/lukas-reineke/indent-blankline.nvim",   -- Identation guides
-		"https://github.com/pakosaan/nvim-colorizer.lua",           -- Hex color codes preview (fork, waiting for fix to be merged)
-		"https://github.com/folke/todo-comments.nvim",              -- Highlight and find TODO comments
-		"https://github.com/lewis6991/gitsigns.nvim.git",           -- Git signs
-		"https://github.com/stevearc/aerial.nvim",                  -- Code outline window (symbols)
-		"https://github.com/folke/which-key.nvim",                  -- Keybinds help menu
-		"https://github.com/nvim-tree/nvim-web-devicons",           -- Nerd icons
+	-- UI
+	"https://github.com/nvim-lualine/lualine.nvim",             -- Status line
+	"https://github.com/lukas-reineke/indent-blankline.nvim",   -- Identation guides
+	"https://github.com/pakosaan/nvim-colorizer.lua",           -- Hex color codes preview (fork, waiting for fix to be merged)
+	"https://github.com/folke/todo-comments.nvim",              -- Highlight and find TODO comments
+	"https://github.com/lewis6991/gitsigns.nvim.git",           -- Git signs
+	"https://github.com/stevearc/aerial.nvim",                  -- Code outline window (symbols)
+	"https://github.com/folke/which-key.nvim",                  -- Keybinds help menu
+	"https://github.com/nvim-tree/nvim-web-devicons",           -- Nerd icons
 
-		-- Editing
-		"https://github.com/NMAC427/guess-indent.nvim",    -- Auto detect indentation width
-		"https://github.com/windwp/nvim-autopairs",        -- Automatically add closing pairs
+	-- Editing
+	"https://github.com/NMAC427/guess-indent.nvim",    -- Auto detect indentation width
+	"https://github.com/windwp/nvim-autopairs",        -- Automatically add closing pairs
 
-		-- Misc
-		"https://github.com/olexsmir/gopher.nvim",         -- Go utils (e.g :GoIferr)
-		"https://github.com/max397574/better-escape.nvim", -- Map jj or jk without delay
-		"https://github.com/ibhagwan/fzf-lua",             -- Fuzzy
-	})
-end
+	-- Misc
+	"https://github.com/olexsmir/gopher.nvim",         -- Go utils (e.g :GoIferr)
+	"https://github.com/max397574/better-escape.nvim", -- Map jj or jk without delay
+	"https://github.com/ibhagwan/fzf-lua",             -- Fuzzy
+})
 
 -- Set to true in ../init.lua to use mason + mason-lspconfig + mason-tool-installer. Otherwise, provide binaries yourself.
 if use_mason then
@@ -85,14 +82,12 @@ require("lualine").setup({
 	},
 })
 
-if use_pack then
-	require('nvim-treesitter').install({
-		'go', 'python', 'javascript', 'typescript',
-		'dockerfile', 'bash', 'markdown',
-		'yaml', 'json', 'toml',
-		'html', 'css',
-	})
-end
+require('nvim-treesitter').install({
+	'go', 'python', 'javascript', 'typescript',
+	'dockerfile', 'bash', 'markdown',
+	'yaml', 'json', 'toml',
+	'html', 'css',
+})
 vim.api.nvim_create_autocmd('FileType', {
 	callback = function(ev)
 		pcall(vim.treesitter.start, ev.buf)

@@ -15,11 +15,6 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nixpkgs-multiverse.url = "github:fzakaria/nixpkgs-multiverse";
 
-    nixneovimplugins = {
-      url = "github:NixNeovim/NixNeovimPlugins";
-      inputs.nixpkgs.follows = "unstable";
-    };
-
     tmux-vpn-status = {
       url = "github:alexandregv/tmux-vpn-status";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -27,7 +22,7 @@
   };
 
   outputs =
-    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, nogon, bluebuild, nix-flatpak, nixneovimplugins, tmux-vpn-status, ... }:
+    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, nogon, bluebuild, nix-flatpak, tmux-vpn-status, ... }:
     let
       system = "x86_64-linux";
 
@@ -35,15 +30,12 @@
         inherit system;
         # config.allowUnfree = true;
         overlays = [
-          nixneovimplugins.overlays.default
           (final: prev: {
             bluebuild = bluebuild.packages.${prev.stdenvNoCC.hostPlatform.system}.default;
             mvs = nixpkgs-multiverse.packages.${prev.stdenvNoCC.hostPlatform.system}.mvs;
             tmuxPlugins = prev.tmuxPlugins // {
               tmux-vpn-status = tmux-vpn-status.packages.${prev.stdenvNoCC.hostPlatform.system}.default;
             };
-
-            inherit (unstablePkgs) neovim-unwrapped wrapNeovimUnstable neovimUtils vimUtils vimPlugins;
 
             # Fix bash-preexec to make direnv+atuin work (see https://github.com/nix-community/home-manager/issues/5958)
             bash-preexec = prev.bash-preexec.overrideAttrs {
