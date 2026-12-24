@@ -68,7 +68,7 @@ vim.lsp.config('yamlls', {
 	cmd = { 'yaml-schema-router' },
 })
 vim.lsp.config('pyright', {
-	root_markers = { 'pyproject.toml', 'setup.py', 'setup.cfg', '.venv', 'requirements.txt' },
+	root_markers = { 'pyrightconfig.json', 'pyproject.toml', 'setup.py', 'setup.cfg', '.venv', 'requirements.txt', 'Pipfile', '.git' },
 	settings = {
 		python = {
 			pythonPath = '',
