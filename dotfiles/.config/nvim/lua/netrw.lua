@@ -9,9 +9,10 @@ g.netrw_localcopydircmd = 'cp -r'          -- Change the copy command. Mostly to
 cmd.highlight("link netrwMarkFile Search") -- Highlight marked files in the same way search matches are.
 g.netrw_liststyle=3                        -- Proper tree view
 
--- Always open netrw
+-- Always open netrw (except for diffs and git commit/rebase)
 vim.api.nvim_create_autocmd("VimEnter", {
   callback = function()
+    if vim.wo.diff or vim.tbl_contains({ "gitcommit", "gitrebase" }, vim.bo.filetype) then return end
     vim.cmd("Lexplore %:p:h")
     vim.cmd("wincmd p")
   end,
