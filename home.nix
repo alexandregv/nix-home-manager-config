@@ -23,29 +23,29 @@
   # Other non-versioned packages
   home.packages = [
     unstablePkgs.neovim
-    pkgs.gnumake
-    pkgs.bluebuild
-    pkgs.dive
-    pkgs.fx
     pkgs.bat
-    pkgs.ncdu
-    pkgs.extract_url
-    pkgs.k3d
-    pkgs.gdb
+    pkgs.bluebuild
     pkgs.delta
-    pkgs.meteor-git
+    pkgs.dive
+    pkgs.extract_url
+    pkgs.fx
+    pkgs.gcc
+    pkgs.gdb
+    pkgs.gnumake
+    pkgs.herdr
     pkgs.hl-log-viewer
-    pkgs.pgcli
-    pkgs.sq
+    pkgs.k3d
     pkgs.kafkactl
     pkgs.keycloak
-    pkgs.gcc
+    pkgs.meteor-git
     pkgs.mpv
-    pkgs.herdr
-    pkgs.nwg-displays
     pkgs.mvs
-    pkgs.xan
+    pkgs.ncdu
+    pkgs.nwg-displays
+    pkgs.pgcli
+    pkgs.sq
     pkgs.tree-sitter
+    pkgs.xan
   ];
 
   home.file = {
