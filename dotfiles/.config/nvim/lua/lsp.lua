@@ -37,6 +37,7 @@ vim.lsp.config("lua_ls", {
 			},
 			workspace = {
 				library = vim.api.nvim_get_runtime_file("", true),
+				ignoreDir = { ".direnv" }, -- Links to whole nixpkgs trees
 			},
 		},
 	},
