@@ -22,7 +22,7 @@ My goals were:
 
 - Fully-featured LSP setup.
 - Keep a low startuptime even though pack has no lazy loading (yet?).
-- Try to reduce the numbers of plugins (17~20)
+- Try to reduce the numbers of plugins (18~21)
 - Choose my own keymaps for everything (which actually led to not so many).
 
 To accomplish that, I:

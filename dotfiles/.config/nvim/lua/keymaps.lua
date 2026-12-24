@@ -88,6 +88,15 @@ end
 
 vim.keymap.set("n", "<C-w>f", jump_float, { desc = "Jump to/from floating window" })
 
+-- Navigate between nvim windows and tmux panes (tmux side is in tmux.conf)
+for key, dir in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
+  keymap({ "n", "x", "i", "t" }, "<M-" .. key .. ">", function()
+    local win = vim.api.nvim_get_current_win()
+    vim.cmd("TmuxNavigate" .. dir)
+    if vim.api.nvim_get_current_win() ~= win then vim.cmd.stopinsert() end
+  end, { silent = true, desc = "Go to window / tmux pane: " .. dir:lower() })
+end
+
 -- Toggle between relative / static line numbers
 vim.keymap.set({ 'n', 'v' }, '<leader>n', function()
   vim.opt.relativenumber = not vim.opt.relativenumber:get()

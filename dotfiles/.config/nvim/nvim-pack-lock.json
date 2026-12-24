@@ -78,6 +78,10 @@
       "rev": "4d15961",
       "src": "https://github.com/folke/tokyonight.nvim"
     },
+    "vim-tmux-navigator": {
+      "rev": "fb217852efb294a50a10507fc8d53709696b6e23",
+      "src": "https://github.com/christoomey/vim-tmux-navigator"
+    },
     "which-key.nvim": {
       "rev": "904308e",
       "src": "https://github.com/folke/which-key.nvim"

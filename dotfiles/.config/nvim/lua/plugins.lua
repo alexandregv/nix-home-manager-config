@@ -1,3 +1,7 @@
+-- Must be set before loading vim-tmux-navigator
+vim.g.tmux_navigator_no_mappings = 1 -- Mapped to Alt+hjkl in keymaps.lua
+vim.g.tmux_navigator_no_wrap = 1     -- Do not jump around screen edges
+
 vim.pack.add({
 	"https://github.com/folke/tokyonight.nvim", -- Colorscheme
 
@@ -26,6 +30,7 @@ vim.pack.add({
 	"https://github.com/olexsmir/gopher.nvim",         -- Go utils (e.g :GoIferr)
 	"https://github.com/max397574/better-escape.nvim", -- Map jj or jk without delay
 	"https://github.com/ibhagwan/fzf-lua",             -- Fuzzy
+	"https://github.com/christoomey/vim-tmux-navigator", -- Navigate between nvim windows and tmux panes
 })
 
 -- Set to true in ../init.lua to use mason + mason-lspconfig + mason-tool-installer. Otherwise, provide binaries yourself.
