@@ -10,6 +10,6 @@ vim.api.nvim_create_autocmd("WinEnter", {
   group = vim.api.nvim_create_augroup("auto_quit", { clear = true }),
   callback = function()
     if vim.iter(vim.api.nvim_list_wins()):any(is_real) then return end
-    vim.schedule(function() vim.cmd("qa") end)
+    vim.schedule(function() vim.cmd("confirm qa") end)
   end,
 })
