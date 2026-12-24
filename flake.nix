@@ -37,6 +37,8 @@
               tmux-vpn-status = tmux-vpn-status.packages.${prev.stdenvNoCC.hostPlatform.system}.default;
             };
 
+            inherit (unstablePkgs) neovim-unwrapped wrapNeovimUnstable neovimUtils vimUtils vimPlugins;
+
             # Fix bash-preexec to make direnv+atuin work (see https://github.com/nix-community/home-manager/issues/5958)
             bash-preexec = prev.bash-preexec.overrideAttrs {
               src = pkgs.fetchFromGitHub {
@@ -85,5 +87,14 @@
     {
       homeConfigurations."reach" = homeConfiguration;
       packages.${system}.default = homeConfiguration.activationPackage;
+
+      devShells.${system}.nvim = pkgs.mkShell {
+        packages = with pkgs; [
+          lua-language-server
+          stylua
+          tree-sitter
+          tree-sitter-grammars.tree-sitter-lua
+        ];
+      };
     };
 }

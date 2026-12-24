@@ -6,6 +6,18 @@ I took my current setup, based on AstroNvim, and tried to reproduce what I used 
 
 ![Screenshot](./screen.jpg)
 
+### Usage without Nix
+
+Requires Neovim 0.12+ and `git`, plus the `tree-sitter` CLI and a C compiler for the parsers. Plugins are installed by `vim.pack` on first launch.  
+Provide the LSP servers yourself, or set `use_mason = true` in `init.lua`.
+
+```sh
+git clone https://github.com/alexandregv/nix-home-manager-config ~/.config/home-manager
+ln -s ~/.config/home-manager/dotfiles/.config/nvim ~/.config/nvim
+```
+
+### Goals
+
 My goals were:
 
 - Fully-featured LSP setup.
@@ -38,6 +50,8 @@ A possible compromise could be to load these plugins only when needed, via a def
 
 **UPDATE, 10 months later:** I now removed mason and prefer to install binaries with Nix and Home Manager. I kept the config as it may be useful to people who wants a simpler approach.  
 To re-enable mason, set `use_mason = true` in `init.lua`. Fill `lsp_servers` as always in `lsp.lua`, as well as `tools` if needed.
+
+**UPDATE, December 2026:** With Nix, plugins are now installed by Home Manager too (see [`nvim.nix`](../../../modules/programs/nvim.nix)). Without Nix, `vim.pack` is still used automatically, see below.
 
 ### Multi-files vs single-file
 

@@ -1,4 +1,4 @@
-{ config, pkgs, unstablePkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   home.username = "reach";
@@ -22,7 +22,6 @@
 
   # Other non-versioned packages
   home.packages = [
-    unstablePkgs.neovim
     pkgs.gnumake
     pkgs.bluebuild
     pkgs.dive
@@ -99,6 +98,7 @@
 
     ./modules/programs/atuin.nix
     ./modules/programs/fzf-git.nix
+    ./modules/programs/nvim.nix
     ./modules/programs/overrides/tmux.nix
     ./modules/programs/tmux.nix
     ./modules/programs/ssh.nix
