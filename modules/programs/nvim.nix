@@ -1,19 +1,9 @@
 { pkgs, ... }:
 let
-  inherit (pkgs) vimPlugins vimUtils fetchFromGitHub;
+  inherit (pkgs) vimPlugins;
 
-  # Not packaged in nixpkgs
-  gopher-nvim = vimUtils.buildVimPlugin {
-    pname = "gopher.nvim";
-    version = "295e21e";
-    src = fetchFromGitHub {
-      owner = "olexsmir";
-      repo = "gopher.nvim";
-      rev = "295e21e637f9194a4d2bc34622d324a88b028141";
-      hash = "sha256-6t2gdXv+S4xVmncnwFO7rIN64HUqhNaDVfdGlCoos+M=";
-    };
-    doCheck = false;
-  };
+  # Not packaged in nixpkgs, comes from NixNeovimPlugins
+  gopher-nvim = pkgs.vimExtraPlugins.gopher-nvim-olexsmir;
 
   treesitter = vimPlugins.nvim-treesitter.withPlugins (p: with p; [
     go python javascript typescript
