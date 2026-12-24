@@ -110,6 +110,14 @@
 
   programs = {
     home-manager.enable = true; # Let Home Manager install and manage itself.
+    nh = {
+      enable = true;
+      homeFlake = "${config.xdg.configHome}/home-manager";
+      clean = {
+        enable = true;
+        extraArgs = [ "--keep" "5" "--keep-since" "14d" ];
+      };
+    };
     bash = {
       enable = true;
       bashrcExtra = builtins.readFile ./dotfiles/.bashrc;

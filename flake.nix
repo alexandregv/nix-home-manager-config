@@ -86,13 +86,23 @@
       homeConfigurations."reach" = homeConfiguration;
       packages.${system}.default = homeConfiguration.activationPackage;
 
-      devShells.${system}.nvim = pkgs.mkShell {
-        packages = with pkgs; [
-          lua-language-server
-          stylua
-          tree-sitter
-          tree-sitter-grammars.tree-sitter-lua
-        ];
+      devShells.${system} = {
+        default = pkgs.mkShell {
+          packages = with pkgs; [
+            gnumake
+            nh
+          ];
+          NIX_CONFIG = "extra-experimental-features = nix-command flakes";
+        };
+
+        nvim = pkgs.mkShell {
+          packages = with pkgs; [
+            lua-language-server
+            stylua
+            tree-sitter
+            tree-sitter-grammars.tree-sitter-lua
+          ];
+        };
       };
     };
 }

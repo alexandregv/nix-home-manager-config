@@ -2,12 +2,15 @@ default: check switch
 
 check:
 	nix flake check
-	home-manager build --flake . -n
+	nh home build .
 
 build:
-	home-manager build --flake .
+	nh home build -o result .
 
 switch:
-	home-manager switch --flake . -b backup
+	nh home switch --ask -b backup .
 
-.PHONY: default check build switch
+update:
+	nh home switch --update --ask -b backup .
+
+.PHONY: default check build switch update
