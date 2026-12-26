@@ -26,6 +26,7 @@
     pkgs.bat
     pkgs.bluebuild
     pkgs.delta
+    pkgs.devenv
     pkgs.dive
     pkgs.extract_url
     pkgs.fx

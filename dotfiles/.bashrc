@@ -9,3 +9,5 @@ function wt() {
 }
 
 function cd() { builtin cd "$*" && ls; }
+
+eval "$(devenv hook bash)"
