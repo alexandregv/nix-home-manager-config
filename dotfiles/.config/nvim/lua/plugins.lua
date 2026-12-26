@@ -94,6 +94,7 @@ require('nvim-treesitter').install({
 	'dockerfile', 'bash', 'markdown',
 	'yaml', 'json', 'toml',
 	'html', 'css',
+	'nix',
 })
 vim.api.nvim_create_autocmd('FileType', {
 	callback = function(ev)

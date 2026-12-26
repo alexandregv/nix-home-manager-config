@@ -4,7 +4,7 @@ local lsp_servers = {
 	"gopls",
 	"yamlls",
 	"pyright",
-	"nil_ls",
+	"nixd",
 	"ts_ls",
 }
 
@@ -76,6 +76,19 @@ vim.lsp.config('pyright', {
 			venv = '.venv',
 			analysis = {
 				typeCheckingMode = 'basic',
+			},
+		},
+	},
+})
+
+local hm_flake = '(builtins.getFlake "' .. vim.fn.expand('~/.config/home-manager') .. '")'
+vim.lsp.config('nixd', {
+	settings = { -- https://github.com/nix-community/nixd/blob/main/nixd/docs/configuration.md
+		nixd = {
+			nixpkgs = { expr = 'import ' .. hm_flake .. '.inputs.nixpkgs { }' },
+			formatting = { command = { 'nixfmt' } },
+			options = {
+				home_manager = { expr = hm_flake .. '.homeConfigurations.reach.options' },
 			},
 		},
 	},
