@@ -37,6 +37,20 @@
               tmux-vpn-status = tmux-vpn-status.packages.${prev.stdenvNoCC.hostPlatform.system}.default;
             };
 
+            # tmux master for OSC 7501, until 3.9 arrives
+            tmux = prev.tmux.overrideAttrs (old: {
+              version = "3.9-unstable-2026-12-24";
+              src = final.fetchFromGitHub {
+                owner = "tmux";
+                repo = "tmux";
+                rev = "0731f0dc0d71e412716c5e01c919610456bbb5b5";
+                hash = "sha256-pPM4pzg+gKLu9cWT3aKBWf6hbgA9UanfnCk4Ub7FYA4=";
+              };
+              buildInputs = old.buildInputs ++ [ final.zlib ];
+              configureFlags = map (f: if f == "--enable-sixel" then "--enable-images" else f) old.configureFlags;
+              doInstallCheck = false;
+            });
+
             # Fix bash-preexec to make direnv+atuin work (see https://github.com/nix-community/home-manager/issues/5958)
             bash-preexec = prev.bash-preexec.overrideAttrs {
               src = pkgs.fetchFromGitHub {
