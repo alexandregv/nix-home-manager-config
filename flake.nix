@@ -85,6 +85,7 @@
     {
       homeConfigurations."reach" = homeConfiguration;
       packages.${system}.default = homeConfiguration.activationPackage;
+      formatter.${system} = pkgs.nixfmt;
 
       devShells.${system} = {
         default = pkgs.mkShell {

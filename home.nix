@@ -41,6 +41,7 @@
     pkgs.mpv
     pkgs.mvs
     pkgs.ncdu
+    pkgs.nixfmt
     pkgs.nwg-displays
     pkgs.pgcli
     pkgs.sq
