@@ -11,6 +11,10 @@
     };
 
     nogon.url = "github:asciimoo/nogon";
+    mddog = {
+      url = "github:qu8n/mddog";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     bluebuild.url = "https://flakehub.com/f/blue-build/cli/v0.9.36.tar.gz";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nixpkgs-multiverse.url = "github:fzakaria/nixpkgs-multiverse";
@@ -22,7 +26,7 @@
   };
 
   outputs =
-    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, nogon, bluebuild, nix-flatpak, tmux-vpn-status, ... }:
+    { nixpkgs, nixpkgs-multiverse, unstable, home-manager-src, nogon, mddog, bluebuild, nix-flatpak, tmux-vpn-status, ... }:
     let
       system = "x86_64-linux";
 
@@ -32,6 +36,7 @@
         overlays = [
           (final: prev: {
             bluebuild = bluebuild.packages.${prev.stdenvNoCC.hostPlatform.system}.default;
+            mddog = mddog.packages.${prev.stdenv.hostPlatform.system}.default;
             mvs = nixpkgs-multiverse.packages.${prev.stdenvNoCC.hostPlatform.system}.mvs;
             tmuxPlugins = prev.tmuxPlugins // {
               tmux-vpn-status = tmux-vpn-status.packages.${prev.stdenvNoCC.hostPlatform.system}.default;

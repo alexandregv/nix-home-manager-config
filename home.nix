@@ -38,6 +38,7 @@
     pkgs.k3d
     pkgs.kafkactl
     pkgs.keycloak
+    pkgs.mddog
     pkgs.meteor-git
     pkgs.mpv
     pkgs.mvs
